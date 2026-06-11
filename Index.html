@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فرصة عمل بحرية | طباخ على متن باخرة تجارية</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #0A2540; /* أزرق بحري داكن */
+            --secondary-color: #00D4B2; /* تركواز مائي مائل للأخضر */
+            --accent-color: #FFB800; /* ذهبي شمسي للأزرار */
+            --bg-light: #F4F7FA;
+            --text-dark: #2D3748;
+            --text-light: #FFFFFF;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', 'Montserrat', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* شاشة البداية / الهيرو */
+        .hero {
+            background: linear-gradient(rgba(10, 37, 64, 0.85), rgba(10, 37, 64, 0.95)), 
+                        url('https://images.unsplash.com/photo-1516216556741-2a1330e67e35?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            min-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--text-light);
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            max-width: 800px;
+            margin-bottom: 30px;
+            color: #E2E8F0;
+        }
+
+        .btn-main {
+            background-color: var(--accent-color);
+            color: #000;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 184, 0, 0.4);
+        }
+
+        .btn-main:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 184, 0, 0.6);
+        }
+
+        /* الحاوية العامة */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            color: var(--primary-color);
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--secondary-color);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        /* كروت الميزات */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .feature-card {
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+            border-top: 4px solid var(--secondary-color);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-card i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+            color: var(--primary-color);
+        }
+
+        /* مسار الرحلة */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background-color: var(--primary-color);
+            top: 0;
+            bottom: 0;
+            right: 30px;
+        }
+
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            background-color: inherit;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+        .timeline-item::after {
+            content: '\f13d'; /* أيقونة المخطاف */
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            left: -15px;
+            right: 17px;
+            background-color: #FFF;
+            border: 3px solid var(--secondary-color);
+            top: 15px;
+            border-radius: 50%;
+            z-index: 1;
+            text-align: center;
+            line-height: 24px;
+            font-size: 0.8rem;
+            color: var(--primary-color);
+        }
+
+        .timeline-content {
+            padding: 20px;
+            background-color: white;
+            position: relative;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        /* جدول الأسعار */
+        .table-container {
+            overflow-x: auto;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: right;
+        }
+
+        th, td {
+            padding: 18px;
+            border-bottom: 1px solid #E2E8F0;
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+
+        tr:hover {
+            background-color: rgba(0, 212, 178, 0.05);
+        }
+
+        .btn-table {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            padding: 8px 16px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        .btn-table:hover {
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        /* الفورم */
+        .form-section {
+            background: linear-gradient(135deg, var(--primary-color), #1a365d);
+            color: white;
+            padding: 60px 20px;
+            border-radius: 16px;
+            max-width: 700px;
+            margin: 40px auto;
+        }
+
+        .form-section h2 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 1rem;
+            color: #000;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background-color: var(--accent-color);
+            color: #000;
+            padding: 15px;
+            border: none;
+            border-radius: 6px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-submit:hover {
+            background-color: #e6a600;
+        }
+
+        /* الفوتر وأزرار الاتصال العائمة */
+        footer {
+            background-color: #051424;
+            color: #718096;
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 60px;
+        }
+
+        footer h3 {
+            color: #fff;
+            margin-bottom: 20px;
+        }
+
+        .social-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .social-btn {
+            padding: 12px 25px;
+            border-radius: 25px;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .tg-btn { background-color: #0088cc; }
+        .wa-btn { background-color: #25D366; }
+
+        /* الأزرار العائمة */
+        .floating-buttons {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 999;
+        }
+
+        .float-icon {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            transition: 0.3s;
+        }
+
+        .float-icon:hover { transform: scale(1.1); }
+
+        /* شاشات الموبايل */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .hero p { font-size: 1.1rem; }
+            .timeline::after { right: 20px; }
+            .timeline-item { padding: 10px 25px 10px 0; }
+            .timeline-item::after { right: 7px; }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <h1>أبحر نحو مستقبلك المهني في أوروبا ⚓</h1>
+        <p>فرصة عمل فريدة كعامل مطبخ على متن باخرة تجارية مع عقد بحري معتمد وضمانات قانونية كاملة للوصول إلى وجهتك</p>
+        <a href="#apply" class="btn-main">قدم طلبك الآن <i class="fas fa-paper-plane"></i></a>
+    </section>
+
+    <div class="container">
+        
+        <h2 class="section-title">ضمانات الأمانة والمصداقية</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <i class="fas fa-file-signature"></i>
+                <h3>عقد عمل بحري واضح</h3>
+                <p>عقد رسمي معتمد يضمن كافة حقوقك المهنية والقانونية طوال الرحلة.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-passport"></i>
+                <h3>أوراق رسمية ومثبتة</h3>
+                <p>يتم تثبيت جميع الأوراق رسميًا في إدارة الميناء بوجود الشخصية المثبتة.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-user-shield"></i>
+                <h3>تنسيق مسبق وآمن</h3>
+                <p>اتفاق مسبق مع مسؤول وكيل إدارة الميناء لضمان خط سير قانوني وآمن 100%.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-car-side"></i>
+                <h3>رعاية حتى الوصول</h3>
+                <p>تأمين خروجك من الميناء الإيطالي بسيارة خاصة فور التوصيل.</p>
+            </div>
+        </div>
+
+        <h2 class="section-title">خط سير ومسار الرحلة</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h4>التوصيل الأولي (للمتواجدين في سوريا)</h4>
+                    <p>نوفر لك وسيلة نقل آمنة ومريحة من دمشق مباشرة إلى لبنان.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h4>نقطة الانطلاق الرئيسية</h4>
+                    <p>التحرك والركوب الرسمي من الميناء المعتمد في لبنان كلباس رسمي مخصص.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h4>على متن الباخرة التجارية</h4>
+                    <p>تأدية المهام كعامل مطبخ (Cook) طوال فترة الرحلة المستغرقة 4 أيام فقط.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h4>الوجهة الأولى والأمان</h4>
+                    <p>الوصول إلى ميناء جنوة، إيطاليا، ومن ثم المغادرة بسيارة خاصة إلى وجهتك النهائية.</p>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-title">تكاليف التوصيل حسب الدول المطلوبة</h2>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>الدولة المستهدفة</th>
+                        <th>تكلفة التوصيل الإجمالية</th>
+                        <th>الإجراء</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>🇬🇷 اليونان</td><td><strong>$5000</strong></td><td><a href="#apply" class="btn-table" onclick="setDestination('اليونان - $5000')">اختيار الوجهة</a></td></tr>
+                    <tr><td>🇮🇹 إيطاليا</td><td><strong>$5500</strong></td><td><a href="#apply" class="btn-table" onclick="setDestination('إيطاليا - $5500')">اختيار الوجهة</a></td></tr>
+                    <tr><td>🇩🇪 ألمانيا</td><td><strong>$6000</strong></td><td><a href="#apply" class="btn-table" onclick="setDestination('ألمانيا - $6000')">اختيار الوجهة</a></td></tr>
+                    <tr><td>🇳🇱 هولندا</td><td><strong>$6000</strong></td><td><a href="#apply" class="btn-table" onclick="setDestination('هولندا - $6000')">اختيار الوجهة</a></td></tr>
+                    <tr><td>🇦🇹 النمسا</td><td><strong>$6500</strong></td><td><a href="#apply" class="btn-table" onclick="setDestination('النمسا - $6500')">اختيار الوجهة</a></td></tr>
+                    <tr><td>🇸🇪 السويد</td><td><strong>$7000</strong></td><td><a href="#apply" class="btn-table" onclick="setDestination('السويد - $7000')">اختيار الوجهة</a></td></tr>
+                    <tr><td>🇳🇴 النرويج</td><td><strong>$7000</strong></td><td><a href="#apply" class="btn-table" onclick="setDestination('النرويج - $7000')">اختيار الوجهة</a></td></tr>
+                    <tr><td>🇨🇭 سويسرا</td><td><strong>$7500</strong></td><td><a href="#apply" class="btn-table" onclick="setDestination('سويسرا - $7500')">اختيار الوجهة</a></td></tr>
+                    <tr><td>🇧🇪 بلجيكا</td><td><strong>$7500</strong></td><td><a href="#apply" class="btn-table" onclick="setDestination('بلجيكا - $7500')">اختيار الوجهة</a></td></tr>
+                    <tr><td>🇪🇸 إسبانيا</td><td><strong>$7500</strong></td><td><a href="#apply" class="btn-table" onclick="setDestination('إسبانيا - $7500')">اختيار الوجهة</a></td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="form-section" id="apply">
+            <h2>إستمارة تقديم الطلب المبدئي</h2>
+            <form id="orderForm">
+                <div class="form-group">
+                    <label>الاسم الكامل:</label>
+                    <input type="text" id="clientName" required placeholder="أدخل اسمك الثلاثي">
+                </div>
+                <div class="form-group">
+                    <label>رقم الهاتف (مع رمز الدولة / واتساب):</label>
+                    <input type="tel" id="clientPhone" required placeholder="مثال: 963985274947+">
+                </div>
+                <div class="form-group">
+                    <label>مكان الإقامة الحالي:</label>
+                    <select id="clientLocation" required>
+                        <option value="">اختر مكان تواجدك</option>
+                        <option value="داخل سوريا (طلب توصيل من دمشق)">داخل سوريا (طلب توصيل من دمشق)</option>
+                        <option value="داخل لبنان">داخل لبنان</option>
+                        <option value="مكان آخر">مكان آخر</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>الوجهة الأوروبية المطلوبة:</label>
+                    <select id="clientDestination" required>
+                        <option value="">اختر الدولة التي ترغب بالوصول إليها</option>
+                        <option value="اليونان - $5000">اليونان - $5000</option>
+                        <option value="إيطاليا - $5500">إيطاليا - $5500</option>
+                        <option value="ألمانيا - $6000">ألمانيا - $6000</option>
+                        <option value="هولندا - $6000">هولندا - $6000</option>
+                        <option value="النمسا - $6500">النمسا - $6500</option>
+                        <option value="السويد - $7000">السويد - $7000</option>
+                        <option value="النرويج - $7000">النرويج - $7000</option>
+                        <option value="سويسرا - $7500">سويسرا - $7500</option>
+                        <option value="بلجيكا - $7500">بلجيكا - $7500</option>
+                        <option value="إسبانيا - $7500">إسبانيا - $7500</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-submit">إرسال الطلب عبر واتساب المباشر</button>
+            </form>
+        </div>
+
+    </div>
+
+    <footer>
+        <h3>للاستفسار والتواصل الجاد والمباشر</h3>
+        <div class="social-buttons">
+            <a href="https://t.me/+yvaCnpm9r5xkMzU0" target="_blank" class="social-btn tg-btn"><i class="fab fa-telegram-plane"></i> تابعنا على تلغرام</a>
+            <a href="https://wa.me/963985274947" target="_blank" class="social-btn wa-btn"><i class="fab fa-whatsapp"></i> تواصل عبر واتساب</a>
+        </div>
+        <p>جميع الحقوق محفوظة لوكيل إدارة الميناء والتنسيق البحري © 2026</p>
+    </footer>
+
+    <div class="floating-buttons">
+        <a href="https://wa.me/963985274947" target="_blank" class="float-icon" style="background-color: #25D366;" title="واتساب مباشر"><i class="fab fa-whatsapp"></i></a>
+        <a href="https://t.me/+yvaCnpm9r5xkMzU0" target="_blank" class="float-icon" style="background-color: #0088cc;" title="تلغرام مباشر"><i class="fab fa-telegram-plane"></i></a>
+    </div>
+
+    <script>
+        function setDestination(destinationValue) {
+            document.getElementById('clientDestination').value = destinationValue;
+        }
+
+        document.getElementById('orderForm').addEventListener('submit', function(e) {
+            e.preventDefault(); 
+
+            // رقم الواتساب الخاص بك لاستقبال الطلبات
+            const myWhatsappNumber = "963985274947"; 
+
+            // جلب البيانات من الفورم
+            const name = document.getElementById('clientName').value;
+            const phone = document.getElementById('clientPhone').value;
+            const location = document.getElementById('clientLocation').value;
+            const destination = document.getElementById('clientDestination').value;
+
+            // تجهيز نص الرسالة وتنسيقها
+            const messageText = `*طلب جديد: فرصة العمل على الباخرة* 🚢\n\n` +
+                                `👤 *الاسم الكامل:* ${name}\n` +
+                                `📞 *رقم العميل:* ${phone}\n` +
+                                `📍 *مكان الإقامة الحالي:* ${location}\n` +
+                                `🇪🇺 *الوجهة المطلوبة والتكلفة:* ${destination}\n\n` +
+                                `_يرجى التواصل معي لإتمام التنسيق والتثبيت المبدئي._`;
+
+            // تشفير النص بشكل آمن لحماية الروابط
+            const encodedMessage = encodeURIComponent(messageText);
+
+            // استخدام الرابط المباشر للتوجيه الفوري لمنع الحظر وحذف الموقع
+            window.location.href = `https://api.whatsapp.com/send?phone=${myWhatsappNumber}&text=${encodedMessage}`;
+        });
+    </script>
+
+</body>
+</html>
